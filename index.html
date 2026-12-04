@@ -1384,7 +1384,18 @@
   line-height: 1.3;
   box-shadow: 0 2px 8px rgba(209,10,17,.25);
 }
+.today-banner .today-text{ flex: 1 1 auto; }
 .today-banner .today-text strong{ font-weight: 800; }
+.today-timer{
+  flex: 0 0 auto;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .5px;
+  background: rgba(255,255,255,.22);
+  padding: 4px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
 .today-dot{
   width: 9px;
   height: 9px;
@@ -1692,6 +1703,7 @@
     <div class="today-banner" role="alert">
       <span class="today-dot"></span>
       <span class="today-text"><strong>Today only!</strong> This promotion is valid for today only — ends at midnight.</span>
+      <span class="today-timer" id="todayTimer" aria-label="Time remaining">--:--:--</span>
     </div>
 
     <section class="hero" aria-label="Product hero">
@@ -2288,7 +2300,22 @@
 
 
   <script>
-
+  // Countdown até à meia-noite (tempo restante da promoção)
+  (function(){
+    var el = document.getElementById('todayTimer');
+    if(!el) return;
+    function tick(){
+      var now = new Date();
+      var end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+      var diff = Math.max(0, Math.floor((end - now) / 1000));
+      var h = String(Math.floor(diff / 3600)).padStart(2, '0');
+      var m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+      var s = String(diff % 60).padStart(2, '0');
+      el.textContent = h + ':' + m + ':' + s;
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
 
     // ===== Carousel (dots + swipe) =====
 const images = ["images/A0.png?v=2","images/A1.jfif","images/A2.jfif","images/A4.jfif"];
